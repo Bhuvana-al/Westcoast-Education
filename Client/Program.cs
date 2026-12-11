@@ -1,9 +1,18 @@
-﻿namespace Client;
+﻿using Core.Interfaces;
+using Infrastructure.Repositories;
+
+namespace Client;
 
 class Program
 {
-    static void Main(string[] args)
+    static void Main()
     {
-        Console.WriteLine("Hello, World!");
+        ICustomerRepository repo = new CustomerRepository();
+        var customers = repo.ListAllCustomers();
+
+        foreach(var customer in customers)
+        {
+            Console.WriteLine($"{customer.FirstName}");
+        }
     }
 }
